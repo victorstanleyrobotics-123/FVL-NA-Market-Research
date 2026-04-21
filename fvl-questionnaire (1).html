@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>FVL NA 2026 — Market Research</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface2: #f0f2f7;
+    --border: #d1d9e6;
+    --accent: #2563eb;
+    --accent2: #3b82f6;
+    --gold: #d97706;
+    --text: #111827;
+    --muted: #4b5563;
+    --success: #059669;
+    --tab-oem: #2563eb;
+    --tab-lsp: #d97706;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .header-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 14px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .tab.oem.active { color: var(--tab-oem); border-bottom-color: var(--tab-oem); }
+  .tab.lsp.active { color: var(--tab-lsp); border-bottom-color: var(--tab-lsp); }
+  .tab:not(.active):hover { color: var(--text); }
+
+  /* CONTENT */
+  .content {
+    padding: 20px 16px 100px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* INTRO / META SECTION */
+  .meta-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+
+  .meta-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .meta-field {
+    margin-bottom: 14px;
+  }
+
+  .meta-field:last-child { margin-bottom: 0; }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .field-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field-input:focus { border-color: var(--accent); }
+  .field-input.gold:focus { border-color: var(--gold); }
+  .field-input::placeholder { color: var(--muted); }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin: 24px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .q-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .q-number.gold { color: var(--gold); }
+
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .q-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    width: 100%;
+  }
+
+  .option-btn:active { transform: scale(0.98); }
+
+  .option-btn.selected-blue {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.12);
+  }
+
+  .option-btn.selected-gold {
+    border-color: var(--gold);
+    background: rgba(245,158,11,0.1);
+  }
+
+  .option-indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .option-btn.selected-blue .option-indicator {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .option-btn.selected-gold .option-indicator {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .option-check {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    display: none;
+  }
+
+  .option-btn.selected-blue .option-check,
+  .option-btn.selected-gold .option-check { display: block; }
+
+  /* For multi-select: square */
+  .option-indicator.square { border-radius: 4px; }
+  .option-check.check-mark {
+    width: 10px;
+    height: 6px;
+    background: none;
+    border-radius: 0;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+
+  .option-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .option-text-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+  }
+  .option-text-input::placeholder { color: var(--muted); }
+
+  /* RATING SCALE */
+  .scale-row {
+    margin-bottom: 12px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .scale-criterion {
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .scale-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .scale-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scale-btn:active { transform: scale(0.92); }
+  .scale-btn.active-blue { background: var(--accent); border-color: var(--accent); color: white; }
+  .scale-btn.active-gold { background: var(--gold); border-color: var(--gold); color: white; }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .scale-label-text {
+    font-size: 9px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* RANKING */
+  .rank-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+  .rank-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+    text-align: left;
+  }
+
+  .rank-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--border);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .rank-btn.ranked-blue .rank-badge { background: var(--accent); color: white; }
+  .rank-btn.ranked-gold .rank-badge { background: var(--gold); color: white; }
+
+  /* TEXTAREA */
+  .note-textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    resize: none;
+    outline: none;
+    min-height: 70px;
+    transition: border-color 0.2s;
+    margin-top: 10px;
+  }
+
+  .note-textarea:focus { border-color: var(--accent); }
+  .note-textarea.gold:focus { border-color: var(--gold); }
+  .note-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    display: block;
+  }
+
+  /* SINGLE BIG SCALE (Q14 OEM) */
+  .big-scale {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 10px 0 4px;
+  }
+
+  .big-scale-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .big-scale-btn:active { transform: scale(0.9); }
+  .big-scale-btn.active-blue { background: var(--accent); border-color: var(--accent); color: white; }
+  .big-scale-btn.active-gold { background: var(--gold); border-color: var(--gold); color: white; }
+
+  /* EXPORT BUTTON */
+  .export-wrap {
+    margin-top: 32px;
+    padding-bottom: 20px;
+  }
+
+  .export-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--radius);
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .export-btn.oem-btn {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+  }
+
+  .export-btn.lsp-btn {
+    background: var(--gold);
+    color: white;
+    box-shadow: 0 4px 20px rgba(217,119,6,0.3);
+  }
+
+  .export-btn:active { transform: scale(0.97); opacity: 0.9; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--success);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* TEXT input inside q-card */
+  .q-text-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 2px;
+  }
+  .q-text-input:focus { border-color: var(--accent); }
+  .q-text-input.gold:focus { border-color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">Finished Vehicle Logistics North America</div>
+  <div class="header-sub">Market Research 2026</div>
+  <div class="tabs">
+    <button class="tab oem active" onclick="switchTab('oem')">OEM</button>
+    <button class="tab lsp" onclick="switchTab('lsp')">LSP</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ═══════════════════ OEM PANEL ═══════════════════ -->
+  <div class="panel active" id="panel-oem">
+
+    <!-- Meta -->
+    <div class="meta-card">
+      <div class="meta-card-title">Respondent Info</div>
+      <div class="meta-field">
+        <label class="field-label">Company Name *</label>
+        <input class="field-input" id="oem-company" type="text" placeholder="Enter company name"/>
+      </div>
+      <div class="meta-field">
+        <label class="field-label">Respondent Name *</label>
+        <input class="field-input" id="oem-name" type="text" placeholder="Enter full name"/>
+      </div>
+    </div>
+
+    <!-- Section: Respondent Profile -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Respondent Profile</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-number">Q1</div>
+      <div class="q-text">What is your role within your organization?</div>
+      <div class="options" id="oem-q1">
+        <button class="option-btn" onclick="selectSingle('oem-q1',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">VP / SVP Logistics</span>
+        </button>
+        <button class="option-btn" onclick="selectSingle('oem-q1',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">Director, Finished Vehicle Logistics</span>
+        </button>
+        <button class="option-btn" onclick="selectSingle('oem-q1',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">Manager, FVL Operations</span>
+        </button>
+        <button class="option-btn" onclick="selectSingle('oem-q1',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">Supply Chain / Logistics Purchasing Manager</span>
+        </button>
+        <button class="option-btn" onclick="selectSingle('oem-q1',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">Other: <input class="option-text-input" placeholder="specify..." onclick="event.stopPropagation()"/></span>
+        </button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-number">Q2</div>
+      <div class="q-text">Which region(s) does your FVL responsibility cover?</div>
+      <div class="q-hint">Multiple choice</div>
+      <div class="options" id="oem-q2">
+        <button class="option-btn" onclick="selectMulti('oem-q2',this,'blue')">
+          <div class="option-indicator square"><div class="option-check check-mark"></div></div>
+          <span class="option-text">North America</span>
+        </button>
+        <button class="option-btn" onclick="selectMulti('oem-q2',this,'blue')">
+          <div class="option-indicator square"><div class="option-check check-mark"></div></div>
+          <span class="option-text">Europe</span>
+        </button>
+        <button class="option-btn" onclick="selectMulti('oem-q2',this,'blue')">
+          <div class="option-indicator square"><div class="option-check check-mark"></div></div>
+          <span class="option-text">Asia-Pacific</span>
+        </button>
+        <button class="option-btn" onclick="selectMulti('oem-q2',this,'blue')">
+          <div class="option-indicator square"><div class="option-check check-mark"></div></div>
+          <span class="option-text">Global</span>
+        </button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-number">Q3</div>
+      <div class="q-text">Approximately how many vehicles does your organization handle annually through its FVL network?</div>
+      <div class="options" id="oem-q3">
+        <button class="option-btn" onclick="selectSingle('oem-q3',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">Less than 100,000</span>
+        </button>
+        <button class="option-btn" onclick="selectSingle('oem-q3',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">100,000 – 500,000</span>
+        </button>
+        <button class="option-btn" onclick="selectSingle('oem-q3',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">500,000 – 1,000,000</span>
+        </button>
+        <button class="option-btn" onclick="selectSingle('oem-q3',this,'blue')">
+          <div class="option-indicator"><div class="option-check"></div></div>
+          <span class="option-text">More than 1,000,000</span>
+        </button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Current Operations -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Current Operations & Pain Points</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q4 Scale Table -->
+    <div class="q-card">
+      <div class="q-number">Q4</div>
+      <div class="q-text">How would you rate the overall efficiency of your current FVL compound operations?</div>
+      <div class="q-hint">Scale 1–5 : 1 = Very inefficient, 5 = Very efficient</div>
+      <div id="oem-q4">
+        <div class="scale-row">
+          <div class="scale-criterion">Vehicle movement speed</div>
+          <div class="scale-buttons" data-scale="oem-q4-1">
+            <button class="scale-btn" onclick="selectScale(this,'blue')">1</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">2</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">3</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">4</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">5</button>
+          </div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Inventory accuracy</div>
+          <div class="scale-buttons" data-scale="oem-q4-2">
+            <button class="scale-btn" onclick="selectScale(this,'blue')">1</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">2</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">3</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">4</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">5</button>
+          </div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Labour management</div>
+          <div class="scale-buttons" data-scale="oem-q4-3">
+            <button class="scale-btn" onclick="selectScale(this,'blue')">1</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">2</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">3</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">4</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">5</button>
+          </div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Space utilisation in compounds</div>
+          <div class="scale-buttons" data-scale="oem-q4-4">
+            <button class="scale-btn" onclick="selectScale(this,'blue')">1</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">2</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">3</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">4</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">5</button>
+          </div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Safety & damage rates</div>
+          <div class="scale-buttons" data-scale="oem-q4-5">
+            <button class="scale-btn" onclick="selectScale(this,'blue')">1</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">2</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">3</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">4</button>
+            <button class="scale-btn" onclick="selectScale(this,'blue')">5</button>
+          </div>
+        </div>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q5 Ranking -->
+    <div class="q-card">
+      <div class="q-number">Q5</div>
+      <div class="q-text">What are your top 3 operational pain points in FVL compound management?</div>
+      <div class="q-hint">Rank 1 to 3 — tap to assign rank (1 = biggest challenge)</div>
+      <div class="rank-options" id="oem-q5">
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Labour shortages / high turnover</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Compound space constraints</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Vehicle damage / quality incidents</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Inventory tracking inaccuracy</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Unpredictable volume fluctuations</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">High labour costs (jockeys / shifters)</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Low productivity per movement</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Compliance / regulatory constraints</span></button>
+        <button class="rank-btn" onclick="selectRank('oem-q5',this,'blue')"><div class="rank-badge">—</div><span class="option-text">Other: <input class="option-text-input" placeholder="specify..." onclick="event.stopPropagation()"/></span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-number">Q6</div>
+      <div class="q-text">On average, what percentage of your total logistics budget is allocated to compound operations?</div>
+      <div class="options" id="oem-q6">
+        <button class="option-btn" onclick="selectSingle('oem-q6',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Less than 5%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q6',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">5–10%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q6',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">10–20%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q6',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">20–30%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q6',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">More than 30%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q6',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Don't know</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-number">Q7</div>
+      <div class="q-text">Does your organization retain FVL responsibility after production, or is it transferred to third-party LSPs?</div>
+      <div class="options" id="oem-q7">
+        <button class="option-btn" onclick="selectSingle('oem-q7',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">We manage FVL entirely in-house</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q7',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">We outsource entirely to LSPs</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q7',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Mixed model (partial in-house, partial outsourced)</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q7',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Depends on the region</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Automation -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Automation & Innovation Readiness</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-number">Q8</div>
+      <div class="q-text">What is the current level of automation in your compound operations?</div>
+      <div class="options" id="oem-q8">
+        <button class="option-btn" onclick="selectSingle('oem-q8',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">No automation (fully manual)</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q8',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Limited automation (digital tracking tools only)</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q8',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Partial automation (some mechanized systems)</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q8',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">High automation (AGVs, robotic systems deployed)</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q9 Scale Table -->
+    <div class="q-card">
+      <div class="q-number">Q9</div>
+      <div class="q-text">How important are the following drivers when evaluating an automation investment?</div>
+      <div class="q-hint">Scale 1–5 : 1 = Not important, 5 = Critical</div>
+      <div id="oem-q9">
+        <div class="scale-row">
+          <div class="scale-criterion">Labour cost reduction</div>
+          <div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'blue')">1</button><button class="scale-btn" onclick="selectScale(this,'blue')">2</button><button class="scale-btn" onclick="selectScale(this,'blue')">3</button><button class="scale-btn" onclick="selectScale(this,'blue')">4</button><button class="scale-btn" onclick="selectScale(this,'blue')">5</button></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Productivity improvement</div>
+          <div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'blue')">1</button><button class="scale-btn" onclick="selectScale(this,'blue')">2</button><button class="scale-btn" onclick="selectScale(this,'blue')">3</button><button class="scale-btn" onclick="selectScale(this,'blue')">4</button><button class="scale-btn" onclick="selectScale(this,'blue')">5</button></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Space densification</div>
+          <div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'blue')">1</button><button class="scale-btn" onclick="selectScale(this,'blue')">2</button><button class="scale-btn" onclick="selectScale(this,'blue')">3</button><button class="scale-btn" onclick="selectScale(this,'blue')">4</button><button class="scale-btn" onclick="selectScale(this,'blue')">5</button></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Damage / quality reduction</div>
+          <div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'blue')">1</button><button class="scale-btn" onclick="selectScale(this,'blue')">2</button><button class="scale-btn" onclick="selectScale(this,'blue')">3</button><button class="scale-btn" onclick="selectScale(this,'blue')">4</button><button class="scale-btn" onclick="selectScale(this,'blue')">5</button></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Real-time inventory accuracy</div>
+          <div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'blue')">1</button><button class="scale-btn" onclick="selectScale(this,'blue')">2</button><button class="scale-btn" onclick="selectScale(this,'blue')">3</button><button class="scale-btn" onclick="selectScale(this,'blue')">4</button><button class="scale-btn" onclick="selectScale(this,'blue')">5</button></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Sustainability / carbon footprint</div>
+          <div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'blue')">1</button><button class="scale-btn" onclick="selectScale(this,'blue')">2</button><button class="scale-btn" onclick="selectScale(this,'blue')">3</button><button class="scale-btn" onclick="selectScale(this,'blue')">4</button><button class="scale-btn" onclick="selectScale(this,'blue')">5</button></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-criterion">Safety improvement</div>
+          <div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'blue')">1</button><button class="scale-btn" onclick="selectScale(this,'blue')">2</button><button class="scale-btn" onclick="selectScale(this,'blue')">3</button><button class="scale-btn" onclick="selectScale(this,'blue')">4</button><button class="scale-btn" onclick="selectScale(this,'blue')">5</button></div>
+        </div>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <div class="q-number">Q10</div>
+      <div class="q-text">What is your organization's annual innovation budget dedicated to logistics automation (as % of total logistics budget)?</div>
+      <div class="options" id="oem-q10">
+        <button class="option-btn" onclick="selectSingle('oem-q10',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Less than 1%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q10',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">1–3%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q10',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">3–5%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q10',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">More than 5%</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q10',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">No dedicated budget</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q10',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Don't know</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card">
+      <div class="q-number">Q11</div>
+      <div class="q-text">Which investment model would your organization prefer for an autonomous vehicle movement solution?</div>
+      <div class="options" id="oem-q11">
+        <button class="option-btn" onclick="selectSingle('oem-q11',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">CapEx (purchase of equipment)</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q11',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">OpEx / RaaS (Robot as a Service — subscription)</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q11',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Hybrid model</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q11',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">No preference / Don't know</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-card">
+      <div class="q-number">Q12</div>
+      <div class="q-text">What is the maximum acceptable payback period for such an investment?</div>
+      <div class="options" id="oem-q12">
+        <button class="option-btn" onclick="selectSingle('oem-q12',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Less than 2 years</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q12',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">2–3 years</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q12',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">3–5 years</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q12',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">More than 5 years</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q12',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">ROI is not the primary criterion</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Awareness -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Awareness & Intent</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-card">
+      <div class="q-number">Q13</div>
+      <div class="q-text">Are you aware of autonomous outdoor robot solutions for vehicle compound management?</div>
+      <div class="options" id="oem-q13">
+        <button class="option-btn" onclick="selectSingle('oem-q13',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Yes, and we have already tested/deployed such solutions</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q13',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Yes, but we have not yet evaluated them</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q13',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">We have heard of them but know little about them</span></button>
+        <button class="option-btn" onclick="selectSingle('oem-q13',this,'blue')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">No</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q14 Single Big Scale -->
+    <div class="q-card">
+      <div class="q-number">Q14</div>
+      <div class="q-text">How likely is your organization to invest in autonomous vehicle movement within the next 3 years?</div>
+      <div class="q-hint">Scale 1–5 : 1 = Very unlikely, 5 = Very likely</div>
+      <div class="big-scale" id="oem-q14">
+        <button class="big-scale-btn" onclick="selectBigScale('oem-q14',this,'blue')">1</button>
+        <button class="big-scale-btn" onclick="selectBigScale('oem-q14',this,'blue')">2</button>
+        <button class="big-scale-btn" onclick="selectBigScale('oem-q14',this,'blue')">3</button>
+        <button class="big-scale-btn" onclick="selectBigScale('oem-q14',this,'blue')">4</button>
+        <button class="big-scale-btn" onclick="selectBigScale('oem-q14',this,'blue')">5</button>
+      </div>
+      <div class="scale-labels"><span class="scale-label-text">Very unlikely</span><span class="scale-label-text">Very likely</span></div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-card">
+      <div class="q-number">Q15</div>
+      <div class="q-text">What would be the main barrier to adopting such a solution in your organization?</div>
+      <div class="q-hint">Select up to 2</div>
+      <div class="options" id="oem-q15" data-max="2">
+        <button class="option-btn" onclick="selectMulti('oem-q15',this,'blue')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">High upfront cost</span></button>
+        <button class="option-btn" onclick="selectMulti('oem-q15',this,'blue')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Integration with existing IT/WMS systems</span></button>
+        <button class="option-btn" onclick="selectMulti('oem-q15',this,'blue')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Internal resistance / change management</span></button>
+        <button class="option-btn" onclick="selectMulti('oem-q15',this,'blue')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Regulatory / safety certification concerns</span></button>
+        <button class="option-btn" onclick="selectMulti('oem-q15',this,'blue')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Lack of proven ROI</span></button>
+        <button class="option-btn" onclick="selectMulti('oem-q15',this,'blue')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Preference for human workforce</span></button>
+        <button class="option-btn" onclick="selectMulti('oem-q15',this,'blue')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Other: <input class="option-text-input" placeholder="specify..." onclick="event.stopPropagation()"/></span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Open -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Open Question</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="q-card">
+      <div class="q-number">Q16</div>
+      <div class="q-text">Is there any additional comment you would like to share regarding automation challenges in your FVL operations?</div>
+      <textarea class="note-textarea" style="margin-top:4px;min-height:100px;" placeholder="Enter your comments here..."></textarea>
+    </div>
+
+    <!-- EXPORT OEM -->
+    <div class="export-wrap">
+      <button class="export-btn oem-btn" onclick="exportData('oem')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export OEM Questionnaire
+      </button>
+    </div>
+
+  </div><!-- end OEM panel -->
+
+  <!-- ═══════════════════ LSP PANEL ═══════════════════ -->
+  <div class="panel" id="panel-lsp">
+
+    <!-- Meta -->
+    <div class="meta-card">
+      <div class="meta-card-title">Respondent Info</div>
+      <div class="meta-field">
+        <label class="field-label">Company Name *</label>
+        <input class="field-input gold" id="lsp-company" type="text" placeholder="Enter company name"/>
+      </div>
+      <div class="meta-field">
+        <label class="field-label">Respondent Name *</label>
+        <input class="field-input gold" id="lsp-name" type="text" placeholder="Enter full name"/>
+      </div>
+      <div class="meta-field">
+        <label class="field-label">Location</label>
+        <input class="field-input gold" id="lsp-location" type="text" placeholder="City, Country"/>
+      </div>
+    </div>
+
+    <!-- Section: Respondent Profile -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Respondent Profile</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-number gold">Q1</div>
+      <div class="q-text">What is your role within your organization?</div>
+      <div class="options" id="lsp-q1">
+        <button class="option-btn" onclick="selectSingle('lsp-q1',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">CEO / COO</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q1',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">VP / Director of Operations</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q1',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Head of Vehicle Logistics</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q1',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Compound / Site Manager</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q1',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Business Development</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q1',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Other: <input class="option-text-input" placeholder="specify..." onclick="event.stopPropagation()"/></span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-number gold">Q2</div>
+      <div class="q-text">What type of FVL operations does your organization manage?</div>
+      <div class="q-hint">Multiple choice</div>
+      <div class="options" id="lsp-q2">
+        <button class="option-btn" onclick="selectMulti('lsp-q2',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">OEM factory exit compounds</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q2',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Port terminals</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q2',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Rail terminal compounds</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q2',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Distribution compounds</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q2',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Used vehicle compounds</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q2',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Multi-purpose compounds</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-number gold">Q3</div>
+      <div class="q-text">How many vehicles does your organization handle annually across all sites?</div>
+      <input class="q-text-input gold" type="text" placeholder="Enter number or estimate"/>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-number gold">Q4</div>
+      <div class="q-text">How many sites does your organization operate in total?</div>
+      <input class="q-text-input gold" type="text" placeholder="Enter number"/>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-number gold">Q5</div>
+      <div class="q-text">In which region(s) / Country does your organization operate?</div>
+      <div class="q-hint">Multiple choice</div>
+      <div class="options" id="lsp-q5">
+        <button class="option-btn" onclick="selectMulti('lsp-q5',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">North America</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q5',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Europe</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q5',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Asia-Pacific</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q5',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Other</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Operational Performance -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Operational Performance & Pain Points</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-number gold">Q6</div>
+      <div class="q-text">How many sites are under your supervision?</div>
+      <input class="q-text-input gold" type="text" placeholder="Enter number"/>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-number gold">Q7</div>
+      <div class="q-text">On average, how many vehicles do you manage per year on the sites you supervise?</div>
+      <input class="q-text-input gold" type="text" placeholder="Enter number or estimate"/>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-number gold">Q8</div>
+      <div class="q-text">How many jockeys do you employ in total?</div>
+      <input class="q-text-input gold" type="text" placeholder="Enter number"/>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-number gold">Q9</div>
+      <div class="q-text">What is your current average vehicle damage rate per 1,000 movements?</div>
+      <div class="options" id="lsp-q9">
+        <button class="option-btn" onclick="selectSingle('lsp-q9',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Less than 1</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q9',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">1–3</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q9',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">3–5</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q9',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">More than 5</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q9',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Do not track this metric</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q10 Scale -->
+    <div class="q-card">
+      <div class="q-number gold">Q10</div>
+      <div class="q-text">How significant are the following operational challenges for your business?</div>
+      <div class="q-hint">Scale 1–5 : 1 = Not significant, 5 = Critical</div>
+      <div id="lsp-q10">
+        <div class="scale-row"><div class="scale-criterion">Labour recruitment & retention</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Labour cost increases</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Compound space saturation</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Inventory visibility / tracking</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Vehicle damage claims</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Volume unpredictability</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Unionization / labour relations</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Safety incidents</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Other challenges</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card">
+      <div class="q-number gold">Q11</div>
+      <div class="q-text">What size are the parking spots today on your sites?</div>
+      <div class="q-hint">In sq feet or meters squared</div>
+      <input class="q-text-input gold" type="text" placeholder="e.g. 15 m² or 160 sq ft"/>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Financial -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Financial & Business Model</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-card">
+      <div class="q-number gold">Q12</div>
+      <div class="q-text">What is the approximate EBIT margin of your compound operations?</div>
+      <div class="options" id="lsp-q12">
+        <button class="option-btn" onclick="selectSingle('lsp-q12',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Less than 3%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q12',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">3–6%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q12',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">6–10%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q12',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">More than 10%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q12',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Prefer not to answer</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-card">
+      <div class="q-number gold">Q13</div>
+      <div class="q-text">What percentage of your operational costs is attributable to human labour (jockeys, shifters, supervisors)?</div>
+      <div class="options" id="lsp-q13">
+        <button class="option-btn" onclick="selectSingle('lsp-q13',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Less than 30%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q13',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">30–50%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q13',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">50–70%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q13',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">More than 70%</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q13',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Prefer not to answer</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-card">
+      <div class="q-number gold">Q14</div>
+      <div class="q-text">How are your contracts with OEM clients structured?</div>
+      <div class="options" id="lsp-q14">
+        <button class="option-btn" onclick="selectSingle('lsp-q14',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Fixed fee per vehicle handled</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q14',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Cost Plus</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q14',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Performance-based (KPI-linked)</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q14',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Mixed model</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q14',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Other: <input class="option-text-input" placeholder="specify..." onclick="event.stopPropagation()"/></span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q14',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Prefer not to answer</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Automation -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Automation & Innovation Readiness</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-card">
+      <div class="q-number gold">Q15</div>
+      <div class="q-text">What is the current state of automation in your compound operations?</div>
+      <div class="options" id="lsp-q15">
+        <button class="option-btn" onclick="selectSingle('lsp-q15',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Fully manual</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q15',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Digital tools only (TMS, WMS, tracking)</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q15',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Partial mechanization</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q15',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Autonomous / robotic systems deployed</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q16 Scale -->
+    <div class="q-card">
+      <div class="q-number gold">Q16</div>
+      <div class="q-text">How important are the following criteria when evaluating an automation solution?</div>
+      <div class="q-hint">Scale 1–5 : 1 = Not important, 5 = Critical</div>
+      <div id="lsp-q16">
+        <div class="scale-row"><div class="scale-criterion">ROI / payback period</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Compatibility with existing infrastructure</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Ease of implementation</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Reliability & uptime guarantees</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Scalability across sites</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Vendor support & maintenance</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+        <div class="scale-row"><div class="scale-criterion">Impact on workforce / HR management</div><div class="scale-buttons"><button class="scale-btn" onclick="selectScale(this,'gold')">1</button><button class="scale-btn" onclick="selectScale(this,'gold')">2</button><button class="scale-btn" onclick="selectScale(this,'gold')">3</button><button class="scale-btn" onclick="selectScale(this,'gold')">4</button><button class="scale-btn" onclick="selectScale(this,'gold')">5</button></div></div>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q17 -->
+    <div class="q-card">
+      <div class="q-number gold">Q17</div>
+      <div class="q-text">What investment model would your organization prefer for an autonomous vehicle movement solution?</div>
+      <div class="options" id="lsp-q17">
+        <button class="option-btn" onclick="selectSingle('lsp-q17',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">CapEx</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q17',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">RaaS / OpEx (subscription)</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q17',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Hybrid</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q17',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">No preference</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q18 Payback -->
+    <div class="q-card">
+      <div class="q-number gold">Q18</div>
+      <div class="q-text">What is the maximum acceptable payback period?</div>
+      <div class="options" id="lsp-q18">
+        <button class="option-btn" onclick="selectSingle('lsp-q18',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Less than 1 year</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q18',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">1 to 2 years</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q18',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">2 to 3 years</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q18',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">3 to 4 years</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q18',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">More than 4 years</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Awareness -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Awareness & Competitive Landscape</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="q-card">
+      <div class="q-number gold">Q19</div>
+      <div class="q-text">Are you aware of outdoor autonomous robot solutions for vehicle compound management?</div>
+      <div class="options" id="lsp-q19">
+        <button class="option-btn" onclick="selectSingle('lsp-q19',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Yes, and we have tested / deployed them</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q19',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Yes, currently evaluating</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q19',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Aware but not evaluated</span></button>
+        <button class="option-btn" onclick="selectSingle('lsp-q19',this,'gold')"><div class="option-indicator"><div class="option-check"></div></div><span class="option-text">Not aware</span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q20 Big Scale -->
+    <div class="q-card">
+      <div class="q-number gold">Q20</div>
+      <div class="q-text">How likely is your organization to invest in robotic automation for compound operations within the next 3 years?</div>
+      <div class="q-hint">Scale 1–5 : 1 = Very unlikely, 5 = Very likely</div>
+      <div class="big-scale" id="lsp-q20">
+        <button class="big-scale-btn" onclick="selectBigScale('lsp-q20',this,'gold')">1</button>
+        <button class="big-scale-btn" onclick="selectBigScale('lsp-q20',this,'gold')">2</button>
+        <button class="big-scale-btn" onclick="selectBigScale('lsp-q20',this,'gold')">3</button>
+        <button class="big-scale-btn" onclick="selectBigScale('lsp-q20',this,'gold')">4</button>
+        <button class="big-scale-btn" onclick="selectBigScale('lsp-q20',this,'gold')">5</button>
+      </div>
+      <div class="scale-labels"><span class="scale-label-text">Very unlikely</span><span class="scale-label-text">Very likely</span></div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Q21 Barriers -->
+    <div class="q-card">
+      <div class="q-number gold">Q21</div>
+      <div class="q-text">What would be the primary barrier to adoption?</div>
+      <div class="q-hint">Select up to 2</div>
+      <div class="options" id="lsp-q21" data-max="2">
+        <button class="option-btn" onclick="selectMulti('lsp-q21',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Cost</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q21',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Integration complexity</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q21',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Labour union resistance</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q21',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Regulatory / certification constraints</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q21',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Lack of proven ROI at scale</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q21',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Client (OEM) resistance</span></button>
+        <button class="option-btn" onclick="selectMulti('lsp-q21',this,'gold')"><div class="option-indicator square"><div class="option-check check-mark"></div></div><span class="option-text">Other: <input class="option-text-input" placeholder="specify..." onclick="event.stopPropagation()"/></span></button>
+      </div>
+      <span class="note-label">Notes</span>
+      <textarea class="note-textarea gold" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Section: Open -->
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-label">Open Question (Optional)</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Q22 -->
+    <div class="q-card">
+      <div class="q-number gold">Q22</div>
+      <div class="q-text">Any additional comments on the future of automation in compound operations?</div>
+      <textarea class="note-textarea gold" style="margin-top:4px;min-height:100px;" placeholder="Enter your comments here..."></textarea>
+    </div>
+
+    <!-- EXPORT LSP -->
+    <div class="export-wrap">
+      <button class="export-btn lsp-btn" onclick="exportData('lsp')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export LSP Questionnaire
+      </button>
+    </div>
+
+  </div><!-- end LSP panel -->
+
+</div><!-- end content -->
+
+<div class="toast" id="toast">✓ File downloaded successfully!</div>
+
+<script>
+  // ── TAB SWITCHING ──────────────────────────────────────
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('.tab.' + tab).classList.add('active');
+    document.getElementById('panel-' + tab).classList.add('active');
+  }
+
+  // ── SINGLE SELECT ──────────────────────────────────────
+  function selectSingle(groupId, btn, color) {
+    const group = document.getElementById(groupId);
+    group.querySelectorAll('.option-btn').forEach(b => {
+      b.classList.remove('selected-blue', 'selected-gold');
+    });
+    btn.classList.add('selected-' + color);
+  }
+
+  // ── MULTI SELECT ──────────────────────────────────────
+  function selectMulti(groupId, btn, color) {
+    const group = document.getElementById(groupId);
+    const max = parseInt(group.dataset.max) || 999;
+    const selectedClass = 'selected-' + color;
+    if (btn.classList.contains(selectedClass)) {
+      btn.classList.remove(selectedClass);
+      return;
+    }
+    const selected = group.querySelectorAll('.' + selectedClass);
+    if (selected.length >= max) {
+      // deselect first
+      selected[0].classList.remove(selectedClass);
+    }
+    btn.classList.add(selectedClass);
+  }
+
+  // ── SCALE BUTTONS ──────────────────────────────────────
+  function selectScale(btn, color) {
+    const row = btn.closest('.scale-buttons');
+    row.querySelectorAll('.scale-btn').forEach(b => {
+      b.classList.remove('active-blue', 'active-gold');
+    });
+    btn.classList.add('active-' + color);
+  }
+
+  // ── BIG SCALE ──────────────────────────────────────────
+  function selectBigScale(groupId, btn, color) {
+    const group = document.getElementById(groupId);
+    group.querySelectorAll('.big-scale-btn').forEach(b => {
+      b.classList.remove('active-blue', 'active-gold');
+    });
+    btn.classList.add('active-' + color);
+  }
+
+  // ── RANKING ────────────────────────────────────────────
+  function selectRank(groupId, btn, color) {
+    const group = document.getElementById(groupId);
+    const rankClass = 'ranked-' + color;
+    const badge = btn.querySelector('.rank-badge');
+
+    if (btn.classList.contains(rankClass)) {
+      // deselect: remove this rank and re-number remaining
+      const currentRank = parseInt(badge.textContent);
+      btn.classList.remove(rankClass);
+      badge.textContent = '—';
+      // shift down ranks above this one
+      group.querySelectorAll('.' + rankClass).forEach(b => {
+        const bd = b.querySelector('.rank-badge');
+        const r = parseInt(bd.textContent);
+        if (r > currentRank) bd.textContent = r - 1;
+      });
+      return;
+    }
+
+    const ranked = group.querySelectorAll('.' + rankClass);
+    if (ranked.length >= 3) return; // max 3
+    btn.classList.add(rankClass);
+    badge.textContent = ranked.length + 1;
+  }
+
+  // ── DATA COLLECTION ────────────────────────────────────
+  function collectPanel(prefix) {
+    const panel = document.getElementById('panel-' + prefix);
+    const data = {};
+
+    // Meta
+    const companyEl = document.getElementById(prefix + '-company');
+    const nameEl = document.getElementById(prefix + '-name');
+    data.company = companyEl ? companyEl.value.trim() : '';
+    data.respondent_name = nameEl ? nameEl.value.trim() : '';
+    if (prefix === 'lsp') {
+      const locEl = document.getElementById('lsp-location');
+      data.location = locEl ? locEl.value.trim() : '';
+    }
+
+    // Gather all question cards
+    const cards = panel.querySelectorAll('.q-card');
+    cards.forEach((card, idx) => {
+      const qNumEl = card.querySelector('.q-number');
+      const qTextEl = card.querySelector('.q-text');
+      const qNum = qNumEl ? qNumEl.textContent.trim() : ('Q' + (idx+1));
+      const qText = qTextEl ? qTextEl.textContent.trim() : '';
+
+      const qData = { question: qText, answer: null, note: '' };
+
+      // single/multi select
+      const selectedBtns = card.querySelectorAll('.selected-blue, .selected-gold');
+      if (selectedBtns.length > 0) {
+        const answers = [];
+        selectedBtns.forEach(b => {
+          const textEl = b.querySelector('.option-text');
+          let txt = '';
+          if (textEl) {
+            const inputEl = textEl.querySelector('input');
+            if (inputEl && inputEl.value.trim()) {
+              txt = textEl.textContent.replace(inputEl.placeholder,'').trim() + inputEl.value.trim();
+            } else {
+              txt = textEl.textContent.trim();
+            }
+          }
+          answers.push(txt);
+        });
+        qData.answer = answers.length === 1 ? answers[0] : answers;
+      }
+
+      // ranking
+      const rankBtns = card.querySelectorAll('.ranked-blue, .ranked-gold');
+      if (rankBtns.length > 0) {
+        const ranking = [];
+        const sorted = Array.from(rankBtns).sort((a,b) => {
+          return parseInt(a.querySelector('.rank-badge').textContent) - parseInt(b.querySelector('.rank-badge').textContent);
+        });
+        sorted.forEach(b => {
+          const textEl = b.querySelector('.option-text');
+          let txt = textEl ? textEl.textContent.trim() : '';
+          ranking.push(txt);
+        });
+        qData.answer = ranking;
+      }
+
+      // scale rows
+      const scaleRows = card.querySelectorAll('.scale-buttons');
+      if (scaleRows.length > 0 && !selectedBtns.length && !rankBtns.length) {
+        const scaleData = {};
+        scaleRows.forEach(row => {
+          const criterion = row.closest('.scale-row').querySelector('.scale-criterion').textContent.trim();
+          const active = row.querySelector('.active-blue, .active-gold');
+          scaleData[criterion] = active ? active.textContent.trim() : null;
+        });
+        qData.answer = scaleData;
+      }
+
+      // big scale
+      const bigActive = card.querySelector('.big-scale-btn.active-blue, .big-scale-btn.active-gold');
+      if (bigActive) {
+        qData.answer = bigActive.textContent.trim();
+      }
+
+      // free text input (q-text-input)
+      const textInput = card.querySelector('.q-text-input');
+      if (textInput && textInput.value.trim()) {
+        qData.answer = textInput.value.trim();
+      }
+
+      // note textarea (last textarea in card)
+      const textareas = card.querySelectorAll('textarea');
+      if (textareas.length > 0) {
+        const lastTA = textareas[textareas.length - 1];
+        qData.note = lastTA.value.trim();
+        // If it's the open question (only textarea, no other input type)
+        if (textareas.length === 1 && !card.querySelector('.options, .scale-buttons, .big-scale, .rank-options, .q-text-input')) {
+          qData.answer = lastTA.value.trim() || null;
+          qData.note = '';
+        }
+      }
+
+      data[qNum] = qData;
+    });
+
+    return data;
+  }
+
+  // ── EXPORT ────────────────────────────────────────────
+  function exportData(type) {
+    const data = collectPanel(type);
+
+    const company = data.company || 'Unknown_Company';
+    const name = data.respondent_name || 'Unknown_Name';
+    const now = new Date();
+    const dateStr = now.toISOString().slice(0,10);
+    const timeStr = now.toTimeString().slice(0,8).replace(/:/g,'-');
+
+    const exportObj = {
+      type: type.toUpperCase(),
+      event: 'Finished Vehicle Logistics North America — Market Research 2026',
+      company: company,
+      respondent_name: name,
+      date: now.toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}),
+      time: now.toLocaleTimeString('en-US'),
+      responses: data
+    };
+
+    const fileName = `FVL_NA_2026_${type.toUpperCase()}_${company.replace(/\s+/g,'_')}_${name.replace(/\s+/g,'_')}_${dateStr}_${timeStr}.json`;
+    const json = JSON.stringify(exportObj, null, 2);
+    const blob = new Blob([json], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    showToast();
+    setTimeout(() => location.reload(), 1800);
+  }
+
+  // ── TOAST ─────────────────────────────────────────────
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1500);
+  }
+</script>
+</body>
+</html>
